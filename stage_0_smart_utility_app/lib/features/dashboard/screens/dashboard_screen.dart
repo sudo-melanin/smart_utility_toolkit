@@ -42,7 +42,10 @@ class DashboardScreen extends StatelessWidget {
               title: 'Currency',
               icon: Icons.currency_exchange_rounded,
               onTap: () {
-                // TODO: Navigate to Currency Screen
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const CurrencyScreen()),
+                );
               },
             ),
             _ToolCard(

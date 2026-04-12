@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:smart_utility_app/features/unit_converter/provider/unit_provider.dart';
 import 'core/app_theme.dart';
+import 'features/currency/provider/currency_provider.dart';
 import 'features/dashboard/screens/dashboard_screen.dart';
 
 /// The entry point of the application.
@@ -12,6 +13,7 @@ void main() {
   runApp(MultiProvider
     (providers: [
       ChangeNotifierProvider(create: (_) => UnitProvider()),
+      ChangeNotifierProvider(create: (_) => CurrencyProvider()),
     ],
     child: const SmartUtilityApp()
     ),
