@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'core/app_theme.dart';
+import 'features/dashboard/screens/dashboard_screen.dart';
 
 /// The entry point of the application.
 void main() {
@@ -27,11 +28,7 @@ class SmartUtilityApp extends StatelessWidget {
       theme: AppTheme.lightTheme,
       
       // Temporary home screen until we build the Dashboard
-      home: const Scaffold(
-        body: Center(
-          child: Text('Smart Utility Toolkit Coming Soon'),
-        ),
-      ),
+      home: const DashboardScreen()
     );
   }
 }
