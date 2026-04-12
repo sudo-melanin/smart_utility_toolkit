@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import '../../currency/screens/currency_screen.dart';
 import '../../unit_converter/screens/unit_converter_screen.dart';
+import '../../world_clock/screens/world_clock_screen.dart';
 
 /// The central hub of the Smart Utility Toolkit.
 /// 
@@ -52,7 +54,10 @@ class DashboardScreen extends StatelessWidget {
               title: 'World Clock',
               icon: Icons.language_rounded,
               onTap: () {
-                // TODO: Navigate to World Clock Screen
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const WorldClockScreen()),
+                );
               },
             ),
           ],

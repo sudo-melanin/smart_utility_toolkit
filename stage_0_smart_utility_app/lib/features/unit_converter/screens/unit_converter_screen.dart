@@ -40,7 +40,7 @@ class _CategorySelector extends StatelessWidget {
     return Selector<UnitProvider, String>(
       selector: (_, p) => p.selectedCategory,
       builder: (context, category, _) => DropdownButtonFormField<String>(
-        value: category,
+        initialValue: category,
         decoration: const InputDecoration(labelText: 'Category', border: OutlineInputBorder()),
         items: context.read<UnitProvider>().categories
             .map((cat) => DropdownMenuItem(value: cat, child: Text(cat))).toList(),

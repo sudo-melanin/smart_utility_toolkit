@@ -4,6 +4,7 @@ import 'package:smart_utility_app/features/unit_converter/provider/unit_provider
 import 'core/app_theme.dart';
 import 'features/currency/provider/currency_provider.dart';
 import 'features/dashboard/screens/dashboard_screen.dart';
+import 'features/world_clock/provider/clock_provider.dart';
 
 /// The entry point of the application.
 void main() {
@@ -14,6 +15,7 @@ void main() {
     (providers: [
       ChangeNotifierProvider(create: (_) => UnitProvider()),
       ChangeNotifierProvider(create: (_) => CurrencyProvider()),
+      ChangeNotifierProvider(create: (_) => ClockProvider()),
     ],
     child: const SmartUtilityApp()
     ),
