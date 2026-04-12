@@ -28,10 +28,10 @@ View real-time clocks for multiple locations with a clean and readable layout.
 ## Screenshots
 
 <p align="center">
-  <img src="assets/screenshots/dashboard.png" width="220"/>
-  <img src="assets/screenshots/unit_converter.png" width="220"/>
-  <img src="assets/screenshots/currency_converter.png" width="220"/>
-  <img src="assets/screenshots/world_clock.png" width="220"/>
+  <img src="asset/screenshots/dashboard.png" width="220"/>
+  <img src="asset/screenshots/unit_converter.png" width="220"/>
+  <img src="asset/screenshots/currency_converter.png" width="220"/>
+  <img src="asset/screenshots/world_clock.png" width="220"/>
 </p>
 
 ---
