@@ -87,6 +87,15 @@ class UnitProvider extends ChangeNotifier {
     _recalculateConversion();
   }
 
+  /// Swaps the 'From' and 'To' units and triggers a recalculation.
+  /// This is a high-value UX feature for quick toggle conversions.
+  void swapUnits() {
+    final temp = _fromUnit;
+    _fromUnit = _toUnit;
+    _toUnit = temp;
+    _recalculateConversion();
+  }
+
   /// Core conversion logic.
   /// Assumes linear conversions; non-linear cases (e.g., temperature)
   /// will need a separate handling strategy.

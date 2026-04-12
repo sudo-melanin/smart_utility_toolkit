@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../unit_converter/screens/unit_converter_screen.dart';
 
 /// The central hub of the Smart Utility Toolkit.
 /// 
@@ -29,7 +30,12 @@ class DashboardScreen extends StatelessWidget {
               title: 'Unit Converter',
               icon: Icons.architecture_rounded,
               onTap: () {
-                // TODO: Navigate to Unit Converter Screen
+               Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const UnitConverterScreen(),
+                  ),
+                );
               },
             ),
             _ToolCard(

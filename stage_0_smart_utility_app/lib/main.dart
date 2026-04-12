@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:smart_utility_app/features/unit_converter/provider/unit_provider.dart';
 import 'core/app_theme.dart';
 import 'features/dashboard/screens/dashboard_screen.dart';
 
@@ -7,7 +9,13 @@ void main() {
   // Ensure Flutter bindings are initialized before the app starts
   WidgetsFlutterBinding.ensureInitialized();
   
-  runApp(const SmartUtilityApp());
+  runApp(MultiProvider
+    (providers: [
+      ChangeNotifierProvider(create: (_) => UnitProvider()),
+    ],
+    child: const SmartUtilityApp()
+    ),
+  );
 }
 
 /// SmartUtilityApp is the root widget of the application.
