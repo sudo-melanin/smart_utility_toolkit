@@ -3,71 +3,68 @@ import '../../currency/screens/currency_screen.dart';
 import '../../unit_converter/screens/unit_converter_screen.dart';
 import '../../world_clock/screens/world_clock_screen.dart';
 
-/// The central hub of the Smart Utility Toolkit.
-/// 
-/// This screen uses a responsive GridView to display available tools,
-/// allowing for quick access and a clean, organized user experience.
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
 
+  void _open(BuildContext context, Widget screen) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => screen),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final tools = [
+      {
+        'title': 'Unit Converter',
+        'icon': Icons.architecture_rounded,
+        'screen': const UnitConverterScreen(),
+      },
+      {
+        'title': 'Currency',
+        'icon': Icons.currency_exchange_rounded,
+        'screen': const CurrencyScreen(),
+      },
+      {
+        'title': 'World Clock',
+        'icon': Icons.language_rounded,
+        'screen': const WorldClockScreen(),
+      },
+    ];
+
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'Smart Toolkit',
+          'Smart Utility Toolkit',
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
-        elevation: 0,
       ),
       body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: GridView.count(
-          crossAxisCount: 2,
-          crossAxisSpacing: 16,
-          mainAxisSpacing: 16,
-          children: [
-            _ToolCard(
-              title: 'Unit Converter',
-              icon: Icons.architecture_rounded,
-              onTap: () {
-               Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const UnitConverterScreen(),
-                  ),
-                );
-              },
-            ),
-            _ToolCard(
-              title: 'Currency',
-              icon: Icons.currency_exchange_rounded,
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const CurrencyScreen()),
-                );
-              },
-            ),
-            _ToolCard(
-              title: 'World Clock',
-              icon: Icons.language_rounded,
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const WorldClockScreen()),
-                );
-              },
-            ),
-          ],
+        padding: const EdgeInsets.all(16),
+        child: GridView.builder(
+          itemCount: tools.length,
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            crossAxisSpacing: 16,
+            mainAxisSpacing: 16,
+          ),
+          itemBuilder: (context, index) {
+            final tool = tools[index];
+            return _ToolCard(
+              title: tool['title'] as String,
+              icon: tool['icon'] as IconData,
+              onTap: () => _open(context, tool['screen'] as Widget),
+            );
+          },
         ),
       ),
     );
   }
 }
 
-/// A reusable component representing a single utility tool.
+// simple card for each tool
 class _ToolCard extends StatelessWidget {
   final String title;
   final IconData icon;
@@ -97,7 +94,7 @@ class _ToolCard extends StatelessWidget {
             Text(
               title,
               style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                   ),
             ),
           ],

@@ -1,53 +1,43 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 
-/// Manages global time state using a unified ticker.
-/// 
-/// This provider follows the project's standardized 'Logic Separation' pattern.
-/// All time-zone calculations are performed relative to UTC to ensure 
-/// consistency across different global hubs.
+// handles global clock state for the app
+// keeps everything based on UTC so offsets are easier to manage
 class ClockProvider extends ChangeNotifier {
   Timer? _ticker;
   DateTime _currentTime = DateTime.now().toUtc();
 
-  // Public Getter for the normalized UTC time
   DateTime get utcTime => _currentTime;
 
   ClockProvider() {
-    _initializeClock();
+    _startClock();
   }
 
-  /// Sets up the initial state and starts the global ticker.
-  void _initializeClock() {
-    // Initial sync to prevent UI lag on first load
+  void _startClock() {
+    // set initial time immediately
     _currentTime = DateTime.now().toUtc();
-    
-    // We update every second to keep the digital display 'live'
+
+    // tick every second to keep UI updated
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
-      _updateSystemTime();
+      _refreshTime();
     });
   }
 
-  /// Centralized state update method. 
-  /// Aligns with the recalculation patterns used in Unit/Currency modules.
-  void _updateSystemTime() {
+  void _refreshTime() {
     _currentTime = DateTime.now().toUtc();
     notifyListeners();
   }
 
-  /// Calculates local time for a specific zone based on its UTC offset.
-  /// 
-  /// Note: DST (Daylight Savings) handling is intentionally excluded 
-  /// for this version to prioritize core functionality and stability.
+  // returns time adjusted by a given offset
+  // DST is not handled here (kept simple for now)
   DateTime getTimeForOffset(int hoursOffset) {
     return _currentTime.add(Duration(hours: hoursOffset));
   }
 
   @override
   void dispose() {
-    // Defensive disposal to prevent memory leaks in the background
+    // stop timer when provider is removed
     _ticker?.cancel();
-    _ticker = null;
     super.dispose();
   }
 }

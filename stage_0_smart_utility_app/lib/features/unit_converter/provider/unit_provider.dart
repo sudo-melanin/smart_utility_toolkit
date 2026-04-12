@@ -1,27 +1,22 @@
 import 'package:flutter/material.dart';
 
-/// Manages unit conversion across different categories using a pivot-based approach.
-/// 
-/// All values are first normalized to a base unit (e.g., meters, kilograms),
-/// then scaled to the target unit. This keeps the system simple and avoids
-/// maintaining direct conversion pairs between every unit.
+// Handles unit conversion using a pivot-based system.
+// All values are normalized to a base unit before conversion.
 class UnitProvider extends ChangeNotifier {
-  // Current conversion state
   double _inputValue = 0.0;
   double _convertedValue = 0.0;
+
   String _selectedCategory = 'Length';
   String _fromUnit = 'Meters';
   String _toUnit = 'Feet';
 
-  // Public getters
   double get convertedValue => _convertedValue;
   String get fromUnit => _fromUnit;
   String get toUnit => _toUnit;
   String get selectedCategory => _selectedCategory;
 
-  /// Conversion factors relative to a base (pivot) unit per category.
-  /// Kept private to prevent accidental external mutation.
-  final Map<String, Map<String, double>> _conversionFactorsByCategory = {
+  // conversion rates relative to base unit
+  final Map<String, Map<String, double>> _conversionTable = {
     'Length': {
       'Meters': 1.0,
       'Kilometers': 0.001,
@@ -38,80 +33,87 @@ class UnitProvider extends ChangeNotifier {
     },
   };
 
-  List<String> get categories => _conversionFactorsByCategory.keys.toList();
+  List<String> get categories => _conversionTable.keys.toList();
 
-  // Safe: _selectedCategory is always set via controlled setter
   List<String> get availableUnits =>
-      _conversionFactorsByCategory[_selectedCategory]!.keys.toList();
+      _conversionTable[_selectedCategory]!.keys.toList();
 
-  /// Handles user input.
-  /// We default invalid input to 0.0 so the UI doesn't break while typing.
   void updateInput(String value) {
     _inputValue = double.tryParse(value) ?? 0.0;
-    _recalculateConversion();
+    _calculate();
   }
 
-  /// Updates the active category (e.g., Length → Weight).
-  /// Falls back safely if a category has limited units.
   void setCategory(String category) {
-    if (!_conversionFactorsByCategory.containsKey(category)) return;
+    if (!_conversionTable.containsKey(category)) return;
 
     _selectedCategory = category;
-    final units = _conversionFactorsByCategory[category]!.keys.toList();
 
+    final units = _conversionTable[category]!.keys.toList();
     _fromUnit = units.first;
     _toUnit = units.length > 1 ? units[1] : units.first;
 
-    _recalculateConversion();
+    _calculate();
   }
 
   void setFromUnit(String unit) {
-    final conversionFactors =
-        _conversionFactorsByCategory[_selectedCategory]!;
+    final table = _conversionTable[_selectedCategory]!;
 
-    // Ignore invalid unit selections
-    if (!conversionFactors.containsKey(unit)) return;
+    if (!table.containsKey(unit)) return;
 
     _fromUnit = unit;
-    _recalculateConversion();
+    _calculate();
   }
 
   void setToUnit(String unit) {
-    final conversionFactors =
-        _conversionFactorsByCategory[_selectedCategory]!;
+    final table = _conversionTable[_selectedCategory]!;
 
-    // Ignore invalid unit selections
-    if (!conversionFactors.containsKey(unit)) return;
+    if (!table.containsKey(unit)) return;
 
     _toUnit = unit;
-    _recalculateConversion();
+    _calculate();
   }
 
-  /// Swaps the 'From' and 'To' units and triggers a recalculation.
-  /// This is a high-value UX feature for quick toggle conversions.
   void swapUnits() {
     final temp = _fromUnit;
     _fromUnit = _toUnit;
     _toUnit = temp;
-    _recalculateConversion();
+
+    _calculate();
   }
 
-  /// Core conversion logic.
-  /// Assumes linear conversions; non-linear cases (e.g., temperature)
-  /// will need a separate handling strategy.
-  void _recalculateConversion() {
-    // Safe: category and units are always selected from known keys
-    final conversionFactors =
-        _conversionFactorsByCategory[_selectedCategory]!;
+  // core conversion logic:
+  // input → base unit → target unit
+  void _calculate() {
+    if (_inputValue <= 0) {
+      _convertedValue = 0.0;
+      notifyListeners();
+      return;
+    }
 
-    // Normalize to base unit
-    final factorFrom = conversionFactors[_fromUnit]!;
-    final baseValue = _inputValue / factorFrom;
+    final table = _conversionTable[_selectedCategory]!;
 
-    // Scale to target unit
-    final factorTo = conversionFactors[_toUnit]!;
-    _convertedValue = baseValue * factorTo;
+    final fromFactor = table[_fromUnit]!;
+    final toFactor = table[_toUnit]!;
+
+    final baseValue = _inputValue / fromFactor;
+    _convertedValue = baseValue * toFactor;
 
     notifyListeners();
+  }
+
+  // reset state when user returns to screen
+  void reset() {
+    _inputValue = 0.0;
+    _convertedValue = 0.0;
+    notifyListeners();
+  }
+
+  // formatted output for UI display
+  String get formattedResult {
+    if (_convertedValue <= 0) return '0';
+
+    return _convertedValue % 1 == 0
+        ? _convertedValue.toStringAsFixed(0)
+        : _convertedValue.toStringAsFixed(4);
   }
 }

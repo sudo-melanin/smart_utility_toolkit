@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 
-/// Business logic for currency conversion using a USD-pivot architecture.
-/// 
-/// We normalize all inputs to USD before scaling to the target currency.
-/// This ensures a single source of truth for exchange rates.
+/// Handles currency conversion using a USD pivot system.
+///
+/// Design principle:
+/// - Normalize all values to USD
+/// - Convert from USD to target currency
+/// - Keeps conversion logic deterministic and scalable
 class CurrencyProvider extends ChangeNotifier {
   double _inputValue = 0.0;
   double _convertedValue = 0.0;
+
   String _fromCurrency = 'USD';
   String _toCurrency = 'NGN';
 
@@ -14,7 +17,6 @@ class CurrencyProvider extends ChangeNotifier {
   String get fromCurrency => _fromCurrency;
   String get toCurrency => _toCurrency;
 
-  /// Reference rates for the current implementation (Pivot: 1 USD).
   final Map<String, double> _rates = {
     'USD': 1.0,
     'NGN': 1650.0,
@@ -25,40 +27,66 @@ class CurrencyProvider extends ChangeNotifier {
 
   List<String> get availableCurrencies => _rates.keys.toList();
 
-  /// Processes user input and triggers calculation.
   void updateAmount(String value) {
     _inputValue = double.tryParse(value) ?? 0.0;
-    _recalculate();
+    _calculate();
   }
 
   void setFromCurrency(String code) {
     if (!_rates.containsKey(code)) return;
+
     _fromCurrency = code;
-    _recalculate();
+    _calculate();
   }
 
   void setToCurrency(String code) {
     if (!_rates.containsKey(code)) return;
+
     _toCurrency = code;
-    _recalculate();
+    _calculate();
   }
 
-  /// Toggles the selected currency pair.
   void swapCurrencies() {
     final temp = _fromCurrency;
     _fromCurrency = _toCurrency;
     _toCurrency = temp;
-    _recalculate();
+
+    _calculate();
   }
 
-  /// Core conversion logic.
-  void _recalculate() {
-    final double rateFrom = _rates[_fromCurrency]!;
-    final double rateTo = _rates[_toCurrency]!;
-
-    final double amountInUsd = _inputValue / rateFrom;
-    _convertedValue = amountInUsd * rateTo;
+  void reset() {
+    _inputValue = 0.0;
+    _convertedValue = 0.0;
 
     notifyListeners();
+  }
+
+  /// Core conversion flow:
+  /// input → USD → target currency
+  void _calculate() {
+    if (_inputValue <= 0) {
+      _convertedValue = 0.0;
+      notifyListeners();
+      return;
+    }
+
+    final fromRate = _rates[_fromCurrency]!;
+    final toRate = _rates[_toCurrency]!;
+
+    final usdValue = _inputValue / fromRate;
+    _convertedValue = usdValue * toRate;
+
+    notifyListeners();
+  }
+
+  /// UI-safe formatted output
+  /// - removes decimals for whole numbers
+  /// - keeps 2dp for financial precision
+  String get formattedValue {
+    if (_convertedValue <= 0) return '0';
+
+    return _convertedValue % 1 == 0
+        ? _convertedValue.toStringAsFixed(0)
+        : _convertedValue.toStringAsFixed(2);
   }
 }
