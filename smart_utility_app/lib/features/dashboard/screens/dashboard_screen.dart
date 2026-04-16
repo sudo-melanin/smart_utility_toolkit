@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../currency/screens/currency_screen.dart';
+import '../../task_manager/task_screen.dart';
 import '../../unit_converter/screens/unit_converter_screen.dart';
 import '../../world_clock/screens/world_clock_screen.dart';
 
@@ -30,6 +31,11 @@ class DashboardScreen extends StatelessWidget {
         'title': 'World Clock',
         'icon': Icons.language_rounded,
         'screen': const WorldClockScreen(),
+      },
+      {
+        'title': 'Tasks',
+        'icon': Icons.checklist_rounded,
+        'screen': const TaskScreen(),
       },
     ];
 
