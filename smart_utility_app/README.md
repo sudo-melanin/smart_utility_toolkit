@@ -48,11 +48,11 @@ All tasks are stored locally on the device, ensuring offline access and persiste
 ## Screenshots
 
 <p align="center">
-  <img src="asset/screenshots/dashboard.png" width="200"/>
-  <img src="asset/screenshots/unit_converter.png" width="200"/>
-  <img src="asset/screenshots/currency_converter.png" width="200"/>
-  <img src="asset/screenshots/world_clock.png" width="200"/>
-  <img src="asset/screenshots/task_manager.png" width="200"/>
+  <img src="asset/screenshot/currency_converter.png.jpeg" width="200"/>
+  <img src="asset/screenshot/unit_converter.png.jpeg" width="200"/>
+  <img src="asset/screenshot/currency_converter.png.jpeg" width="200"/>
+  <img src="asset/screenshot/world_clock.png.jpegjpeg" width="200"/>
+  <img src="asset/screenshot/task_manager.png.jpeg" width="200"/>
 </p>
 
 ---
